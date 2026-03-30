@@ -1,0 +1,280 @@
+/* TEMA ESCURO E ESTRUTURA GERAL */
+body {
+    background-color: #0d1117 !important;
+    color: #c9d1d9 !important;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.stats-wrapper {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: #161b22 !important;
+    border: 1px solid #30363d !important;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.full-width {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* RESUMOS NO TOPO */
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.summary-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-card .label { color: #8b949e; font-size: 0.8rem; text-transform: uppercase; }
+.summary-card .value { color: #fff; font-size: 1.5rem; font-weight: bold; margin-top: 5px; }
+
+/* BARRA DE FILTRO E NAVEGAÇÃO */
+.filter-bar, .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #161b22;
+    padding: 10px 0;
+    border-radius: 12px;
+}
+
+.filter-group, .calendar-nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-filter, .btn-nav {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.btn-filter.active, .btn-filter:hover {
+    background: #1f6feb;
+    border-color: #388bfd;
+    color: white;
+}
+
+/* =========================================
+   ESTILOS ESPECÍFICOS DO CALENDÁRIO (GRID)
+   ========================================= */
+
+#calendario-container {
+    margin: 20px 0;
+    width: 100%;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* FORÇA AS 7 COLUNAS */
+    gap: 8px;
+}
+
+.calendar-day {
+    aspect-ratio: 1 / 1; /* Mantém o formato quadrado */
+    background: #0d1117; /* Fundo vazio */
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+/* Intensidades de Verde */
+.calendar-day.v-low { background-color: #0e4429 !important; border-color: #0e4429; }
+.calendar-day.v-mid { background-color: #006d32 !important; border-color: #006d32; }
+.calendar-day.v-high { background-color: #26a641 !important; border-color: #26a641; }
+
+.calendar-day:hover:not(.empty) {
+    transform: scale(1.05);
+    z-index: 2;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(38, 166, 65, 0.4);
+}
+
+.day-num {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #8b949e;
+}
+
+.day-time {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 2px;
+}
+
+/* Quando tem atividade, o número fica branco */
+.v-low .day-num, .v-mid .day-num, .v-high .day-num {
+    color: #fff;
+}
+
+/* Legenda do Calendário */
+.calendar-legend {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #8b949e;
+    margin-top: 15px;
+}
+
+.legend-box {
+    width: 12px;
+    height: 12px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 2px;
+}
+
+/* ========================================= */
+
+/* TABELA E BADGES */
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.stats-table th {
+    text-align: left;
+    padding: 12px;
+    color: #8b949e;
+    border-bottom: 2px solid #30363d;
+    font-size: 0.85rem;
+}
+
+.stats-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #21262d;
+    font-size: 0.9rem;
+}
+
+.badge-materia {
+    background: rgba(56, 139, 253, 0.15);
+    color: #58a6ff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 139, 253, 0.4);
+    font-weight: bold;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+.text-duration {
+    font-family: 'Courier New', Courier, monospace;
+    color: #f1c40f;
+    font-weight: bold;
+}
+
+.chart-area {
+    height: 400px;
+    position: relative;
+    margin-top: 10px;
+}
+
+.no-data {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #8b949e;
+    font-style: italic;
+}
+
+/* Estilos do Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #161b22;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #8b949e;
+}
+
+/* Garante que o container de 12 colunas funcione */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Força o card de 12 colunas a ocupar a linha inteira */
+.col-12 {
+    grid-column: span 12;
+}
+
+/* Ajuste para o gráfico de questões não ficar "esmagado" */
+.questoes-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr; /* Proporção melhor para telas largas */
+    gap: 30px;
+    align-items: center;
+}
+
+/* Correção para o card de Tempo (Evita o que houve na imagem) */
+.tempo-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+/* Responsividade: em celulares, tudo vira 1 coluna */
+@media (max-width: 768px) {
+    .col-4, .col-8, .col-12 {
+        grid-column: span 12;
+    }
+    .questoes-grid {
+        grid-template-columns: 1fr; /* Gráfico de rosca vai para baixo do de barras no mobile */
+    }
+}

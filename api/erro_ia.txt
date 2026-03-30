@@ -1,0 +1,1 @@
+[06-Feb-2026 02:17:51 Europe/Berlin] SQLSTATE[42S22]: Column not found: 1054 Unknown column 'enunciado' in 'field list'

@@ -1,0 +1,300 @@
+:root {
+  --bg-dark: #0b0e14;
+  --card-bg: #161b22;
+  --police-blue: #1f6feb;
+  --gold: #ffb700;
+  --text-main: #adbac7;
+  --text-bright: #ffffff;
+  --border: #30363d;
+  --success: #238636;
+  --danger: #da3633;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* Menu de Navegação */
+header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.profile-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-nav img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 2px solid var(--police-blue);
+}
+
+/* Sistema de Notificações */
+.notif-badge {
+  position: relative;
+  cursor: pointer;
+}
+
+.badge-count {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background: var(--danger);
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+/* Painel Tático (Grid) */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 2rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.card h3 {
+  color: var(--text-bright);
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--police-blue);
+  padding-left: 10px;
+}
+
+/* Botões Estilo Tático */
+.btn {
+  background: var(--police-blue);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  filter: brightness(1.2);
+}
+
+.btn-timer {
+  background: var(--success);
+  width: 100%;
+  font-size: 1.2rem;
+}
+
+/* Patentes */
+.rank-badge {
+  color: var(--gold);
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.btn-interacao {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: 0.2s;
+}
+
+.btn-interacao:hover {
+  background: var(--card-bg);
+  border-color: var(--police-blue);
+  color: var(--text-bright);
+}
+
+/* Animação do Modal de Promoção */
+#modal-promocao {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  border: 2px solid var(--gold);
+  padding: 30px;
+  border-radius: 15px;
+  z-index: 9999;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+  animation: surgimento 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes surgimento {
+  from {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.flash-gold {
+  color: var(--gold);
+  font-size: 2rem;
+  text-shadow: 0 0 10px var(--gold);
+}
+
+.timer-float {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #161b22;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  z-index: 1000;
+  width: 150px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease; /* Transição suave ao minimizar */
+  overflow: hidden;
+}
+
+/* ESTADO MINIMIZADO */
+.timer-float.timer-minimized {
+  height: 35px !important; /* Altura exata da barra azul */
+  width: 130px !important;
+}
+
+/* Esconde o display e o botão quando minimizado */
+.timer-minimized #timer-content {
+  display: none !important;
+}
+
+.vidro_fosco {
+  /* O efeito de desfoque propriamente dito */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* Suporte para Safari */
+}
+
+.badge-count {
+    background: #ff4d4d;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    animation: pulse-red 2s infinite;
+    box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7);
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+}
+
+.notif-item {
+    white-space: pre-line; /* Mantém as quebras de linha do ranking */
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+/* Container do Calendário */
+#calendario-container {
+    padding: 10px 0;
+    width: 100%;
+}
+
+/* A Mágica do Grid: Força 7 colunas iguais */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 dias da semana */
+    gap: 10px;
+    width: 100%;
+}
+
+/* Cada quadradinho do dia */
+.calendar-day {
+    aspect-ratio: 1 / 1; /* Mantém o quadradinho sempre quadrado */
+    background: #21262d; /* Cor de fundo padrão (vazio) */
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.2s ease;
+    min-height: 45px;
+}
+
+/* Cores de Intensidade (Verdinho GitHub) */
+.calendar-day.v-low  { background-color: #0e4429 !important; border-color: #0e4429; }
+.calendar-day.v-mid  { background-color: #006d32 !important; border-color: #006d32; }
+.calendar-day.v-high { background-color: #26a641 !important; border-color: #26a641; }
+
+/* Números e Textos dentro do dia */
+.day-num {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #8b949e;
+}
+
+/* Se tiver tempo estudado, o número fica branco */
+.v-low .day-num, .v-mid .day-num, .v-high .day-num {
+    color: #ffffff;
+}
+
+/* Pequena legenda de tempo abaixo do número (opcional) */
+.day-time {
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.8);
+    margin-top: 2px;
+}
+
+/* Hover para detalhe */
+.calendar-day:hover {
+    transform: scale(1.1);
+    z-index: 10;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    cursor: pointer;
+}

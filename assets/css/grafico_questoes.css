@@ -1,0 +1,45 @@
+.questoes-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Barras ocupa mais espaço que o círculo */
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.chart-container-side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.porcentagem-label {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.porcentagem-label span {
+    display: block;
+    font-size: 0.7rem;
+    color: #8b949e;
+}
+
+.progress-bar-bg {
+    width: 100px;
+    height: 8px;
+    background: #30363d;
+    border-radius: 4px;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #2ecc71;
+    border-radius: 4px;
+}
